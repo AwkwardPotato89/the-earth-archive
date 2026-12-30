@@ -4,18 +4,20 @@ An independent project to make historical public environmental records accessibl
 
 ## Website
 
-This is a static website. Open `index.html` locally or publish from the `main` branch root using GitHub Pages. No paid hosting, database, or build tools are required for the starter version.
+This is a static website. Open `index.html` locally or publish from the `main` branch root using GitHub Pages. No paid hosting, database, or build tools are required. Full archive search uses a remote read-only index; serve via HTTP(S) rather than opening the file directly.
 
 ## What's included
 
-- Accessible, responsive navigation and a searchable catalog of eight verified archive entry links.
-- CSV export for all catalog entries or filtered search results, and downloadable JSON metadata.
+- Accessible responsive navigation, a curated starter catalog, and a full-archive interface at `archive.html`.
+- Remote search of PDF and HTML records in Harvard's publicly available full-text index; browse the indexed documents without keywords.
+- All 14 published WACZ preservation packages covering 345,455 unique files in Harvard's December 22, 2026 inventory. The packages can be downloaded or opened in ReplayWeb.page.
+- CSV export for the starter catalog or the current full-archive results page, and downloadable JSON record metadata.
 - Direct links to original EPA addresses and Harvard's preserved copies; capture dates and archive package identifiers for provenance.
 - An explanation of the 2026 planned EPA archive retirement and the review status as reported on December 30, 2026.
 
 ## Scope and preservation
 
-Our local catalog is metadata, **not a complete independent copy of the EPA archive**. Original archived documents are hosted by credited preservation providers. For preservation packages and original files, see the Source Cooperative collection below. Some historic documents or interactive features may be incomplete.
+Our local catalog and package manifest are metadata, **not a complete independent copy of the EPA archive**. Not every file is indexed for full-text search. The published preservation packages include additional file types. Full archive availability depends on the credited external providers. Original archived documents are hosted by credited preservation providers. For preservation packages and original files, see the Source Cooperative collection below. Some historic documents or interactive features may be incomplete.
 
 ## Credited sources
 
@@ -31,6 +33,9 @@ Our local catalog is metadata, **not a complete independent copy of the EPA arch
 
 - `index.html` - interface, starter catalog, search and export tools.
 - `data/catalog.json` - downloadable machine-readable catalog. Keep it synchronized with the inline fallback catalog when adding entries.
+- `archive.html` and `assets/full-archive.js` - full archive search, package browsing and download interface.
+- `data/collection.json` - source package manifest, sizes and integrity checksums.
+- `assets/vendor/` - Apache-2.0 sql.js-httpvfs client and worker (version 0.8.12); runtime WebAssembly loaded from pinned jsDelivr URL.
 - `.nojekyll` - serve the static files directly.
 
 Verify sources and preserve original capture details before adding entries. Never present a linked record as independently stored.
