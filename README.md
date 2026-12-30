@@ -10,6 +10,7 @@ This is a static website. Open `index.html` locally or publish from the `main` b
 
 - Accessible responsive navigation, a curated starter catalog, and a full-archive interface at `archive.html`.
 - Remote search of PDF and HTML records in Harvard's publicly available full-text index; browse the indexed documents without keywords.
+- Individual filename and URL search at `files.html` across WACZ capture indexes, with HTTP byte-range extraction of individual captured payloads. Counts may differ from the reported unique-file inventory; failed packages, damaged or missing capture payloads, and unusually large files are reported rather than silently omitted.
 - All 14 published WACZ preservation packages covering 345,455 unique files in Harvard's December 22, 2026 inventory. The packages can be downloaded or opened in ReplayWeb.page.
 - CSV export for the starter catalog or the current full-archive results page, and downloadable JSON record metadata.
 - Direct links to original EPA addresses and Harvard's preserved copies; capture dates and archive package identifiers for provenance.
@@ -34,6 +35,7 @@ Our local catalog and package manifest are metadata, **not a complete independen
 - `index.html` - interface, starter catalog, search and export tools.
 - `data/catalog.json` - downloadable machine-readable catalog. Keep it synchronized with the inline fallback catalog when adding entries.
 - `archive.html` and `assets/full-archive.js` - full archive search, package browsing and download interface.
+- `files.html`, `assets/file-search.js`, `assets/file-worker.js`, `assets/wacz-files.js` - file-level search and download from WACZ CDX indexes; requires a modern browser with HTTP range and decompression support. Use preserved viewer if a capture cannot be extracted.
 - `data/collection.json` - source package manifest, sizes and integrity checksums.
 - `assets/vendor/` - Apache-2.0 sql.js-httpvfs client and worker (version 0.8.12); runtime WebAssembly loaded from pinned jsDelivr URL.
 - `.nojekyll` - serve the static files directly.
